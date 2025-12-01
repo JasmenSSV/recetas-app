@@ -1,0 +1,15 @@
+[
+    {
+        "id": 1,
+        "titulo": "Arroz con pollo",
+        "ingredientes": ["Arroz", "Pollo", "Verduras"],
+        "preparacion": "Cocinar todo junto durante 40 minutos."
+    },
+    {
+        
+        "id": 2,
+        "titulo": "Ensalada César",
+        "ingredientes": ["Lechuga", "Pollo", "Queso", "Salsa César"],
+        "preparacion": "Mezclar ingredientes y servir."
+    }
+]

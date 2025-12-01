@@ -1,0 +1,797 @@
+body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: linear-gradient(to bottom right, #fef9f5, #f7e9ff);
+    margin: 0;
+    padding: 20px;
+    transition: 0.3s;
+}
+
+
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+}
+
+h1 {
+    color: #e67e22;
+    margin: 0;
+}
+
+#buscador {
+    width: 100%;
+    padding: 12px;
+    margin: 15px 0;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+    font-size: 16px;
+}
+
+
+.titulo {
+    font-size: 22px;
+    font-weight: 600;
+    margin-bottom: 10px;
+    color: #333;
+}
+
+button {
+    background-color: #e67e22;
+    color: white;
+    padding: 8px 14px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    margin-top: 10px;
+    transition: 0.2s;
+}
+
+button:hover {
+    background-color: #c7651c;
+}
+
+.orden {
+    background: #3498db;
+    margin-left: 10px;
+}
+
+.orden:hover {
+    background: #2d83ba;
+}
+
+form {
+    background: white;
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0px 4px 10px rgba(0,0,0,0.06);
+}
+
+input, textarea {
+    width: 100%;
+    padding: 12px;
+    margin: 8px 0;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+}
+
+body.dark {
+    background: linear-gradient(to bottom right, #1f1f1f, #2b1f33);
+    color: #f2f2f2;
+}
+
+/* Tarjetas en modo oscuro */
+body.dark .tarjeta,
+body.dark .form-card,
+body.dark .modal-contenido {
+    background: #2a2a2a;
+    color: white;
+    box-shadow: 0 0 15px rgba(0,0,0,0.35);
+}
+
+/* Inputs en dark mode */
+body.dark input,
+body.dark textarea {
+    background: #3b3b3b;
+    border: 1px solid #555;
+    color: white;
+}
+
+/* Botón primario dark */
+body.dark button {
+    background-color: #ff9f43;
+}
+
+body.dark button:hover {
+    background-color: #e68a32;
+}
+
+/* Toast en dark mode */
+body.dark .toast {
+    background: #27ae60;
+    color: white;
+}
+
+.exportar {
+    background: #27ae60;
+    margin-left: 10px;
+}
+
+.exportar:hover {
+    background: #1e8b4c;
+}
+.tarjeta {
+    animation: fadeIn 0.5s ease forwards;
+    opacity: 0;
+}
+
+@keyframes fadeIn {
+    0% { 
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+#modoOscuro {
+    transition: transform 0.3s ease;
+}
+
+#modoOscuro:hover {
+    transform: rotate(-5deg) scale(1.05);
+}
+.detalles {
+    animation: abrir 0.3s ease;
+}
+
+@keyframes abrir {
+    from {
+        opacity: 0;
+        transform: scaleY(0.9);
+    }
+    to {
+        opacity: 1;
+        transform: scaleY(1);
+    }
+}
+.tarjeta:hover {
+    transform: translateY(-3px);
+    transition: 0.2s;
+    box-shadow: 0px 6px 15px rgba(0,0,0,0.12);
+}
+button[type="submit"] {
+    transition: 0.3s;
+}
+
+button[type="submit"]:hover {
+    transform: scale(1.05);
+
+}
+
+.foto:hover {
+    transform: scale(1.02);
+}
+/* --- GRID PRINCIPAL --- */
+#lista {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 25px;
+    margin-top: 20px;
+    padding: 0 40px;
+}
+
+/* --- TARJETA AL ESTILO PINTEREST --- */
+.tarjeta {
+    background: white;
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0px 6px 15px rgba(0,0,0,0.10);
+    transition: 0.3s ease;
+    cursor: pointer;
+    padding: 0;
+}
+
+/* Hover moderno */
+.tarjeta:hover {
+    transform: translateY(-5px);
+    box-shadow: 0px 10px 20px rgba(0,0,0,0.15);
+}
+
+/* --- IMAGEN AJUSTADA Y MODERNA --- */
+.foto {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    display: block;
+    transition: 0.3s ease;
+}
+
+/* Imagen con zoom al pasar el mouse */
+.tarjeta:hover .foto {
+    transform: scale(1.05);
+}
+
+/* --- OVERLAY DEL TÍTULO SOBRE LA IMAGEN --- */
+.overlay {
+    position: relative;
+}
+
+.titulo-overlay {
+    position: absolute;
+    bottom: 10px;
+    left: 10px;
+    right: 10px;
+    background: rgba(0,0,0,0.55);
+    padding: 8px 12px;
+    border-radius: 8px;
+    color: white;
+    font-size: 18px;
+    font-weight: bold;
+}
+
+/* --- CONTENIDO DETALLES --- */
+.detalles {
+    padding: 16px;
+}
+.btnMostrar {
+    width: 90%;
+    margin: 10px auto;
+    display: block;
+    padding: 10px 0;
+    background: #e67e22;
+    border-radius: 8px;
+    font-weight: bold;
+}
+.detalles {
+    animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(-5px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+/* Tarjeta de categoría */
+.categoria-card {
+    cursor: pointer;
+    transition: transform .25s ease, box-shadow .25s ease;
+}
+
+.categoria-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0px 10px 20px rgba(0,0,0,0.15);
+}
+
+.categoria-card .titulo-overlay {
+    background: rgba(0,0,0,0.65);
+    text-align: center;
+    font-size: 20px;
+}
+.random {
+    background: #9b59b6;
+    padding: 10px 18px;
+    color: white;
+    border-radius: 10px;
+    font-weight: bold;
+    animation: pulse 1.2s infinite;
+}
+
+@keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.06); }
+    100% { transform: scale(1); }
+}
+.flip-card {
+    background-color: transparent;
+    width: 100%;
+    max-width: 400px;
+    margin: 25px auto;
+    perspective: 1000px;
+}
+
+.flip-inner {
+    position: relative;
+    width: 100%;
+    height: 350px;
+    text-align: center;
+    transition: transform 0.8s;
+    transform-style: preserve-3d;
+}
+
+.flip-card.active .flip-inner {
+    transform: rotateY(180deg);
+}
+
+.flip-front, .flip-back {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    backface-visibility: hidden;
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0px 6px 18px rgba(0,0,0,0.12);
+}
+
+/* Parte frontal */
+.flip-front {
+    background: #ffffff;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 26px;
+    font-weight: bold;
+    color: #9b59b6;
+}
+
+/* Parte trasera */
+.flip-back {
+    background: white;
+    transform: rotateY(180deg);
+    padding: 18px;
+    text-align: left;
+    overflow-y: auto;
+}
+/* CENTRAR TARJETA ALEATORIA */
+#cardRandom {
+    width: 550px;
+    margin: 20px auto;
+    perspective: 1000px;
+    border-radius: 18px;
+}
+
+
+
+/* Flip interno */
+.flip-inner {
+    width: 100%;
+    height: 650px;   /* altura corregida */
+    position: relative;
+    transition: transform .7s ease;
+    transform-style: preserve-3d;
+}
+
+
+.flip-card.active .flip-inner {
+    transform: rotateY(180deg);
+}
+
+/* Frente y dorso */
+.flip-front,
+.flip-back {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    padding: 25px;
+    box-sizing: border-box;
+    backface-visibility: hidden;
+    border-radius: 18px;
+    background: white;
+    overflow-y: auto;
+}
+
+
+/* reverso */
+.flip-back {
+    transform: rotateY(180deg);
+}
+
+.flip-back img {
+    width: 100%;
+    height: 300px;         /* ALTURA CONTROLADA */
+    object-fit: cover;     /* NO SE DEFORMA */
+    border-radius: 15px;
+    display: block;
+    margin-bottom: 20px;
+}
+
+.flip-back h2 {
+    text-align: center;
+    margin-bottom: 10px;
+}
+/* Fondo oscuro para el modal */
+.modal-receta {
+    display: none;
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.65);
+    backdrop-filter: blur(4px);
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+}
+
+/* Caja blanca del modal */
+.modal-contenido {
+    width: 90%;
+    max-width: 600px;
+    background: white;
+    padding: 25px;
+    border-radius: 15px;
+    animation: fadeUp .25s ease-out;
+    max-height: 90vh;
+    overflow-y: auto;
+}
+
+/* Animación */
+@keyframes fadeUp {
+    from { transform: translateY(30px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+}
+
+.modal-imagen {
+    width: 100%;
+    border-radius: 12px;
+    margin: 15px 0;
+}
+
+.modal-cerrar {
+    float: right;
+    font-size: 28px;
+    cursor: pointer;
+    color: #666;
+}
+
+.modal-cerrar:hover {
+    color: black;
+}
+.hero {
+    width: 100%;
+    padding: 60px 20px;
+    background: linear-gradient(to right, #ffe2c8, #ffd6e8);
+    border-radius: 15px;
+    margin-bottom: 30px;
+    text-align: center;
+}
+
+
+.hero h1 {
+    font-size: 48px;
+    margin-bottom: 10px;
+    color: #e67e22;
+}
+
+.hero p {
+    font-size: 18px;
+    color: #555;
+}
+
+.hero-actions {
+    margin-top: 20px;
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+}
+.btnExplorar {
+    padding: 12px 20px;
+    background: #e67e22;
+    color: white;
+    border: none;
+    border-radius: 10px;
+    font-size: 18px;
+    cursor: pointer;
+}
+
+.btnAleatoria {
+    padding: 12px 20px;
+    background: #9333ea;
+    color: white;
+    border: none;
+    border-radius: 10px;
+    font-size: 18px;
+    cursor: pointer;
+}
+.buscador-section {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    margin-bottom: 30px;
+}
+
+#buscador {
+    width: 70%;
+    max-width: 800px;
+    padding: 15px;
+    border-radius: 12px;
+    border: 1px solid #ddd;
+    font-size: 18px;
+}
+
+.tarjeta {
+    break-inside: avoid;
+    margin-bottom: 20px;
+    background: white;
+    border-radius: 15px;
+    padding: 0;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+    overflow: hidden;
+}
+
+.tarjeta img {
+    width: 100%;
+    border-radius: 0;
+}
+
+
+.btnMostrar {
+    width: 90%;
+    display: block;
+    margin: 10px auto 20px auto;
+    padding: 10px;
+    border: none;
+    background: #e67e22;
+    color: white;
+    border-radius: 8px;
+}
+.form-section {
+    margin: 60px auto;
+    width: 80%;
+    max-width: 900px;
+}
+
+.form-section input,
+.form-section textarea {
+    width: 100%;
+    padding: 15px;
+    border-radius: 10px;
+    border: 1px solid #ddd;
+    margin-bottom: 15px;
+}
+.hero {
+    position: relative;
+    z-index: 1;
+}
+/* --- TOP BAR --- */
+.top-bar {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    margin-bottom: 15px;
+}
+
+.left-buttons {
+    display: flex;
+    gap: 10px;
+}
+
+.top-bar button {
+    padding: 8px 15px;
+    border-radius: 8px;
+    border: none;
+    cursor: pointer;
+    font-size: 15px;
+    font-weight: bold;
+}
+
+#modoOscuro {
+    background: #f39c12;
+    color: white;
+}
+
+#modoOscuro:hover {
+    background: #d78a0f;
+}
+
+.orden {
+    background: #3498db;
+    color: white;
+}
+
+.exportar {
+    background: #27ae60;
+    color: white;
+}
+
+.exportar:hover {
+    background: #1e8b4c;
+}
+.reset-section {
+    display: flex;
+    justify-content: center;
+    margin-top: -10px;
+    margin-bottom: 20px;
+}
+
+.btnReset {
+    padding: 10px 20px;
+    background: #6b7280;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: 0.25s;
+}
+
+.btnReset:hover {
+    background: #4b5563;
+    transform: scale(1.05);
+}
+/* --- TARJETA BONITA PARA EL FORMULARIO --- */
+.form-card {
+    width: 80%;
+    max-width: 800px;
+    margin: 60px auto;
+    padding: 30px;
+    background: white;
+    border-radius: 18px;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.08);
+    animation: fadeUpSmooth .4s ease-out;
+}
+
+.form-card h2 {
+    text-align: center;
+    font-size: 28px;
+    margin-bottom: 20px;
+    color: #333;
+}
+
+.form-card input,
+.form-card textarea {
+    width: 100%;
+    padding: 14px;
+    margin-bottom: 16px;
+    border-radius: 10px;
+    border: 1px solid #ddd;
+    background: #fafafa;
+    transition: .25s;
+}
+
+.form-card input:focus,
+.form-card textarea:focus {
+    border-color: #e67e22;
+    background: #fff;
+    box-shadow: 0 0 6px rgba(230,126,34,.4);
+    outline: none;
+}
+
+.form-card button {
+    width: 100%;
+    padding: 14px;
+    background: #e67e22;
+    color: white;
+    border: none;
+    border-radius: 10px;
+    font-size: 17px;
+    cursor: pointer;
+    transition: .25s;
+}
+
+.form-card button:hover {
+    background: #c7651c;
+    transform: translateY(-2px);
+}
+
+/* Animación suave */
+@keyframes fadeUpSmooth {
+    from { opacity: 0; transform: translateY(15px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+/* --- TOAST DE ÉXITO --- */
+.toast {
+    position: fixed;
+    top: 25px;
+    right: 25px;
+    background: #2ecc71;
+    color: white;
+    padding: 15px 22px;
+    border-radius: 12px;
+    font-size: 16px;
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+    opacity: 0;
+    transform: translateY(-20px);
+    pointer-events: none;
+    transition: opacity .4s ease, transform .4s ease;
+    z-index: 99999;
+}
+
+.toast.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.toast i {
+    font-size: 20px;
+}
+/* Tarjetas sin imagen */
+
+/* centrar SOLO las recetas agregadas por el usuario */
+.tarjeta-user {
+    margin-left: auto !important;
+    margin-right: auto !important;
+    max-width: 420px;
+    width: 100%;
+}
+.tarjeta .btnMostrar {
+    margin-top: 12px;
+}
+
+.titulo-sin-imagen {
+    padding: 20px 15px;
+    text-align: center;
+    font-size: 20px;
+    font-weight: bold;
+    color: #444;
+    background: white;
+}
+/* --- CONTENEDOR GLASSMORPHISM PARA LOS BOTONES --- */
+.glass-bar {
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    background: rgba(255, 255, 255, 0.28);
+    border-radius: 18px;
+    padding: 18px 25px;
+    display: flex;
+    gap: 15px;
+    justify-content: center;
+    align-items: center;
+    width: fit-content;
+    margin: 0 auto 25px auto;
+    border: 1px solid rgba(255, 255, 255, 0.45);
+    box-shadow: 0 8px 25px rgba(0,0,0,0.08);
+    animation: fadeUpSmooth .4s ease-out;
+}
+
+/* Botones dentro del glass */
+.glass-bar button {
+    padding: 10px 18px;
+    border-radius: 10px;
+    border: none;
+    cursor: pointer;
+    font-size: 15px;
+    font-weight: bold;
+    transition: 0.25s;
+}
+
+/* Hover mejorado */
+.glass-bar button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+}
+
+.acciones-tarjeta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 16px 16px 16px;
+    gap: 8px;
+}
+
+.btnFav {
+    padding: 8px 12px;
+    border-radius: 999px;
+    border: none;
+    background: #e5e7eb;
+    cursor: pointer;
+    font-size: 18px;
+    transition: 0.2s;
+}
+
+.btnFav:hover {
+    background: #d1d5db;
+    transform: translateY(-1px);
+}
+
+.btnFav.fav-activo {
+    background: #facc15;
+    color: #92400e;
+    box-shadow: 0 0 8px rgba(250,204,21,0.6);
+}
+
+
+
+
+
+
+
+
+
+
+

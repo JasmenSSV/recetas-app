@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <title>App de Recetas</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- HERO PRINCIPAL -->
+    <section class="hero">
+        <h1>🍽️ Recetas App</h1>
+        <p>Descubre recetas reales de todo el mundo. Busca, explora y disfruta.</p>
+
+        <div class="hero-actions">
+            <button onclick="scrollToRecetas()" class="btnExplorar">Explorar recetas</button>
+            <button id="btnRandom" class="btnAleatoria">🎲 Receta aleatoria</button>
+        </div>
+    </section>
+    <div class="reset-section">
+        <button id="btnReset" class="btnReset">🔄 Volver al inicio</button>
+    </div>
+
+    <!-- TARJETA ALEATORIA -->
+    <div id="cardRandom" class="flip-card" style="display:none;">
+        <div class="flip-inner">
+            <div class="flip-front">✨ Receta aleatoria</div>
+            <div class="flip-back" id="randomContent"></div>
+        </div>
+    </div>
+    <div class="glass-bar">
+    <button id="modoOscuro">🌙 Modo oscuro</button>
+    <button class="orden" onclick="ordenarAZ()">A-Z</button>
+    <button class="orden" onclick="ordenarZA()">Z-A</button>
+    <button class="orden" onclick="mostrarCategorias()">📁 Categorías</button>
+    <button class="orden" id="btnVerFavs">⭐ Favoritos</button>
+
+</div>
+
+    </header>
+    <!-- BUSCADOR MODERNO -->
+    <section class="buscador-section">
+        <input type="text" id="buscador" placeholder="🔍 Buscar receta..." />
+    </section>
+
+    <!-- GRID DE RECETAS (Pinterest-style) -->
+    <section id="contenedorRecetas" class="pinterest-grid">
+        <div id="lista"></div>
+    </section>
+
+    <!-- FORMULARIO -->
+    <section class="form-card">
+    <h2>✏️ Agregar nueva receta</h2>
+
+    <form id="formReceta">
+        <input type="text" id="titulo" placeholder="Título de la receta" required>
+        
+        <textarea id="ingredientes" placeholder="Ingredientes separados por coma" required></textarea>
+        
+        <textarea id="preparacion" placeholder="Preparación paso a paso" required></textarea>
+
+        <button type="submit">Agregar receta</button>
+    </form>
+</section>
+
+
+    <!-- MODAL DE RECETA -->
+    <div id="modalReceta" class="modal-receta">
+        <div class="modal-contenido">
+            <span class="modal-cerrar" id="cerrarModal">&times;</span>
+
+            <h2 id="modalTitulo"></h2>
+            <img id="modalImagen" class="modal-imagen">
+
+            <h3>Ingredientes:</h3>
+            <ul id="modalIngredientes"></ul>
+
+            <h3>Preparación:</h3>
+            <p id="modalPreparacion"></p>
+        </div>
+    </div>
+
+
+
+    <script src="app.js"></script>
+    <div id="toast" class="toast">
+    <span id="toastMsg"></span>
+</div>
+
+</body>
+
+
+
+
+
+</html>
